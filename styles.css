@@ -1,0 +1,131 @@
+:root {
+  --bg: #f9fbff;
+  --card: #ffffff;
+  --text: #1a2340;
+  --muted: #4f5b7d;
+  --primary: #4c7dff;
+  --success: #1bb978;
+  --warn: #ff8b5e;
+  --shadow: 0 14px 36px rgba(28, 54, 120, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Baloo 2", "Nunito", "Comic Sans MS", system-ui, sans-serif;
+  background: linear-gradient(180deg, #f0f6ff, #fff7ef);
+  color: var(--text);
+}
+
+.app {
+  max-width: 860px;
+  margin: 1rem auto 2rem;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 1rem 1.2rem;
+}
+
+h1 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+p { margin-top: 0.4rem; color: var(--muted); }
+
+.controls-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+label { color: var(--muted); font-size: 0.95rem; }
+select, button {
+  font: inherit;
+  border-radius: 12px;
+  border: none;
+  padding: 0.6rem 0.9rem;
+}
+
+select { margin-left: 0.4rem; border: 2px solid #dbe5ff; }
+button { cursor: pointer; transition: transform 0.12s ease, filter 0.2s ease; }
+button:hover { transform: translateY(-1px); filter: brightness(0.98); }
+button:active { transform: translateY(1px); }
+
+.ghost { background: #eef3ff; color: #2e4e9f; }
+.word-card { text-align: center; }
+
+.word {
+  margin: 1.1rem 0;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  min-height: 5.5rem;
+}
+
+.feedback {
+  min-height: 1.8rem;
+  font-weight: 700;
+  color: #405893;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.known { background: var(--success); color: white; font-weight: 700; }
+.again { background: var(--warn); color: white; font-weight: 700; }
+.end { margin-top: 0.8rem; background: #ebedf4; color: #3f4760; }
+
+.progress-wrap { margin-bottom: 0.5rem; }
+.progress-label { text-align: left; color: var(--muted); margin-bottom: 0.35rem; }
+.progress {
+  width: 100%;
+  height: 10px;
+  background: #e8eeff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #59ccff, #4c7dff);
+  transition: width 0.3s ease;
+}
+
+.stats-card h2 { margin: 0 0 0.7rem; }
+.stats-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+.stats-card li {
+  background: #f6f8ff;
+  border-radius: 14px;
+  padding: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pulse {
+  animation: pulse 0.35s ease;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 680px) {
+  .buttons { grid-template-columns: 1fr; }
+  .stats-card ul { grid-template-columns: 1fr; }
+}

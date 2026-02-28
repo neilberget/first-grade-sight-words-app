@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>First Grade Sight Words</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="card top-card">
+        <h1>🌟 First Grade Sight Words</h1>
+        <p>Parent-guided practice with spaced repetition</p>
+        <div class="controls-row">
+          <label>
+            Session length
+            <select id="sessionMode">
+              <option value="20">20 words</option>
+              <option value="30" selected>30 words</option>
+              <option value="45">45 words</option>
+              <option value="60">60 words</option>
+            </select>
+          </label>
+          <button id="resetSession" class="ghost">New Session</button>
+          <button id="reviewMode" class="ghost">Review Tricky Words</button>
+        </div>
+      </header>
+
+      <section class="card word-card" aria-live="polite">
+        <div class="progress-wrap">
+          <div class="progress-label" id="progressLabel">0 / 30</div>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+
+        <div id="feedback" class="feedback">Let’s practice! 👏</div>
+        <div id="word" class="word">ready</div>
+
+        <div class="buttons">
+          <button id="knownBtn" class="known">Knew it ✅</button>
+          <button id="againBtn" class="again">Needs practice 🔁</button>
+        </div>
+
+        <button id="endSession" class="end">End Session</button>
+      </section>
+
+      <section class="card stats-card">
+        <h2>Today</h2>
+        <ul>
+          <li><span>Seen</span><strong id="seenCount">0</strong></li>
+          <li><span>Knew it</span><strong id="knownCount">0</strong></li>
+          <li><span>Needs practice</span><strong id="againCount">0</strong></li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
